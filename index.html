@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Game Ular Tangga</title>
+<style>
+    body { font-family: Arial; text-align: center; }
+    #board { 
+        width: 500px; height: 500px; 
+        display: grid; grid-template-columns: repeat(10, 1fr);
+        margin: auto; border: 3px solid black;
+    }
+    .cell {
+        border: 1px solid #999;
+        display: flex; justify-content: center; align-items: center;
+        font-size: 14px;
+    }
+    #player {
+        width: 20px; height: 20px; background: red; border-radius: 50%;
+        position: absolute;
+        transform: translate(-50%, -50%);
+    }
+</style>
+</head>
+<body>
+
+<h2>Game Ular Tangga</h2>
+<div id="board"></div>
+<div id="player"></div>
+
+<button onclick="rollDice()">Lempar Dadu</button>
+<p id="diceResult"></p>
+
+<script>
+let position = 1;
+
+// Ular & Tangga
+const snakes = { 17: 7, 54: 34, 62: 19, 98: 79 };
+const ladders = { 3: 22, 8: 30, 28: 55, 58: 77 };
+
+// Membuat papan
+const board = document.getElementById("board");
+for (let i = 100; i >= 1; i--) {
+    let cell = document.createElement("div");
+    cell.className = "cell";
+    cell.innerText = i;
+    board.appendChild(cell);
+}
+
+// Fungsi lempar dadu
+function rollDice() {
+    let dice = Math.floor(Math.random() * 6) + 1;
+    document.getElementById("diceResult").innerText = "Dadu: " + dice;
+
+    position += dice;
+
+    if (position > 100) position = 100;
+
+    // Cek ular
+    if (snakes[position]) {
+        position = snakes[position];
+        alert("Kena Ular! Turun ke " + position);
+    }
+
+    // Cek tangga
+    if (ladders[position]) {
+        position = ladders[position];
+        alert("Naik Tangga! Naik ke " + position);
+    }
+
+    movePlayer();
+
+    if (position === 100) {
+        alert("Selamat! Kamu menang!");
+    }
+}
+
+// Gerakkan pion
+function movePlayer() {
+    const cells = document.querySelectorAll(".cell");
+    const player = document.getElementById("player");
+    const target = cells[100 - position];
+
+    const rect = target.getBoundingClientRect();
+    player.style.left = rect.left + rect.width / 2 + "px";
+    player.style.top = rect.top + rect.height / 2 + "px";
+}
+</script>
+
+</body>
+</html>
